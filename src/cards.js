@@ -2,7 +2,7 @@
 // Each entry: [name, upright, reversed, yesNo]
 
 const MAJORS = [
-  ['Блазень', 'Новий початок, спонтанність, довіра до життя. Сміливо крок у невідоме.', 'Необачність, ризик без підготовки, наївність. Варто подумати, перш ніж стрибати.', 'yes'],
+  ['Блазень', 'Новий початок, спонтанність, довіра до життя. Сміливий крок у невідоме.', 'Необачність, ризик без підготовки, наївність. Варто подумати, перш ніж стрибати.', 'yes'],
   ['Маг', 'Сила волі, вміння, усі ресурси під рукою. Час діяти й втілювати задумане.', 'Маніпуляції, розпорошена енергія, невикористані таланти.', 'yes'],
   ['Верховна Жриця', 'Інтуїція, таємниці, внутрішнє знання. Прислухайся до себе.', 'Ігнорування інтуїції, приховані мотиви, плутанина.', 'maybe'],
   ['Імператриця', 'Достаток, турбота, жіночність, родючість. Час росту й краси.', 'Залежність від інших, застій, нехтування собою.', 'yes'],
@@ -100,6 +100,15 @@ const SUITS = {
 
 const pad = (n) => String(n).padStart(2, '0');
 
+// "No" cards whose reversed meaning is a relief: when reversed, Так / Ні says "maybe".
+const SOFT_WHEN_REVERSED = new Set([
+  'major-15', 'major-16', 'swords-03', 'swords-07', 'swords-08', 'swords-09', 'swords-10',
+  'cups-05', 'wands-05', 'wands-10', 'pentacles-05',
+]);
+
+const withSoftening = (card) =>
+  SOFT_WHEN_REVERSED.has(card.id) ? { ...card, reversedYesNo: 'maybe' } : card;
+
 export const CARDS = [
   ...MAJORS.map(([name, upright, reversed, yesNo], rank) => {
     const id = `major-${pad(rank)}`;
@@ -112,4 +121,4 @@ export const CARDS = [
       return { id, name: `${RANK_NAMES[i]} ${suitName}`, arcana: 'minor', suit, rank, image: `img/cards/${id}.jpg`, upright, reversed, yesNo };
     }),
   ),
-];
+].map(withSoftening);

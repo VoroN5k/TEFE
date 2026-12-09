@@ -30,6 +30,10 @@
         <span class="label">Розклад</span>
         <select id="spread"></select>
       </label>
+      <fieldset id="count-field" class="field count-field" hidden>
+        <legend class="label">Кількість карт</legend>
+        <div id="count" class="chips"></div>
+      </fieldset>
       <label class="field">
         <span class="label">Твоє питання <small>· необов’язково</small></span>
         <input id="question" type="text" maxlength="200" placeholder="Про що питаємо карти?">
@@ -43,10 +47,22 @@
     </form>
 
     <section id="reading" class="reading" hidden>
+      <p id="reading-meta" class="meta"></p>
       <p id="reading-question" class="question"></p>
-      <p class="hint">Торкнися карти, щоб відкрити її</p>
+      <p id="reading-hint" class="hint">Торкнися карти, щоб відкрити її</p>
       <div id="cards" class="cards"></div>
       <button id="reveal-all" type="button" class="secondary">✦ Відкрити всі ✦</button>
+    </section>
+
+    <div class="history-toggle-wrap">
+      <button id="history-toggle" type="button" class="link" aria-expanded="false" aria-controls="history">☾ Історія</button>
+    </div>
+
+    <section id="history" class="panel history" hidden aria-label="Історія розкладів">
+      <h2>Історія</h2>
+      <p id="history-empty" class="empty">Тут з’являться твої розклади.</p>
+      <ol id="history-list" class="history-list"></ol>
+      <button id="history-clear" type="button" class="danger">Очистити історію</button>
     </section>
   </main>
 

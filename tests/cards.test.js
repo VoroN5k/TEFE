@@ -47,3 +47,19 @@ test('names are Ukrainian', () => {
   assert.equal(byId['wands-13'], 'Королева Жезлів');
   assert.equal(byId['pentacles-14'], 'Король Пентаклів');
 });
+
+test('Fool upright meaning reads correctly', () => {
+  assert.match(CARDS.find((c) => c.id === 'major-00').upright, /Сміливий крок у невідоме/);
+});
+
+test('exactly the agreed cards soften to maybe when reversed', () => {
+  const soft = CARDS.filter((c) => c.reversedYesNo).map((c) => c.id).sort();
+  assert.deepEqual(soft, [
+    'cups-05', 'major-15', 'major-16', 'pentacles-05',
+    'swords-03', 'swords-07', 'swords-08', 'swords-09', 'swords-10',
+    'wands-05', 'wands-10',
+  ]);
+  for (const c of CARDS.filter((x) => x.reversedYesNo)) assert.equal(c.reversedYesNo, 'maybe');
+  assert.equal(CARDS.find((c) => c.id === 'major-13').reversedYesNo, undefined);
+  assert.equal(CARDS.find((c) => c.id === 'cups-08').reversedYesNo, undefined);
+});

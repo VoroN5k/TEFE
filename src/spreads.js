@@ -1,4 +1,6 @@
 export const SPREADS = [
+  // No fixed positions: the reader interprets the cards freely.
+  { id: 'free', name: 'Вільний розклад', free: true, minCards: 1, maxCards: 5, defaultCards: 3, positions: [] },
   { id: 'day', name: 'Карта дня', positions: ['Карта дня'] },
   { id: 'yesno', name: 'Так / Ні', positions: ['Відповідь'] },
   { id: 'ppf', name: 'Минуле · Теперішнє · Майбутнє', positions: ['Минуле', 'Теперішнє', 'Майбутнє'] },
