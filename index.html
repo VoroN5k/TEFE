@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#140d24">
+  <meta name="theme-color" content="#07060d">
   <title>Таро</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="manifest" href="manifest.webmanifest">
@@ -13,34 +13,65 @@
   <meta name="apple-mobile-web-app-title" content="Таро">
 </head>
 <body>
+  <div class="nebula" aria-hidden="true">
+    <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+  </div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
   <main>
-    <header>
-      <h1>✦ Таро ✦</h1>
+    <header class="masthead">
+      <div class="ornament" aria-hidden="true"><span class="line"></span>☾ ✦ ☽<span class="line"></span></div>
+      <h1>Таро</h1>
+      <p class="subtitle">Запитай — і карти відповідять</p>
     </header>
 
-    <form id="setup" autocomplete="off">
+    <form id="setup" class="panel" autocomplete="off">
       <label class="field">
-        <span>Розклад</span>
+        <span class="label">Розклад</span>
         <select id="spread"></select>
       </label>
       <label class="field">
-        <span>Твоє питання <small>(необов’язково)</small></span>
+        <span class="label">Твоє питання <small>· необов’язково</small></span>
         <input id="question" type="text" maxlength="200" placeholder="Про що питаємо карти?">
       </label>
-      <label class="toggle">
+      <label class="switch">
         <input id="reversals" type="checkbox" checked>
+        <span class="track" aria-hidden="true"><span class="knob"></span></span>
         <span>Перевернуті карти</span>
       </label>
-      <button id="deal" type="submit" class="primary">Перетасувати й розкласти</button>
+      <button id="deal" type="submit" class="primary"><span>Перетасувати й розкласти</span></button>
     </form>
 
-    <section id="reading" hidden>
+    <section id="reading" class="reading" hidden>
       <p id="reading-question" class="question"></p>
       <p class="hint">Торкнися карти, щоб відкрити її</p>
       <div id="cards" class="cards"></div>
-      <button id="reveal-all" type="button" class="secondary">Відкрити всі</button>
+      <button id="reveal-all" type="button" class="secondary">✦ Відкрити всі ✦</button>
     </section>
   </main>
+
+  <div id="ritual" class="ritual" hidden aria-hidden="true">
+    <svg class="circle" viewBox="-200 -200 400 400">
+      <defs>
+        <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f7e9c4"/><stop offset="1" stop-color="#b8893b"/>
+        </linearGradient>
+        <path id="runepath" d="M0 -158 a158 158 0 1 1 -0.1 0"/>
+      </defs>
+      <circle r="185" fill="none" stroke="url(#rg)" stroke-width="1.5"/>
+      <circle r="172" fill="none" stroke="url(#rg)" stroke-width="0.6" stroke-dasharray="1 6"/>
+      <text class="runes"><textPath href="#runepath" textLength="985" lengthAdjust="spacing">☉&#xFE0E; ☽&#xFE0E; ☿&#xFE0E; ♀&#xFE0E; ♂&#xFE0E; ♃&#xFE0E; ♄&#xFE0E; ✦&#xFE0E; ♈&#xFE0E; ♉&#xFE0E; ♊&#xFE0E; ♋&#xFE0E; ♌&#xFE0E; ♍&#xFE0E; ♎&#xFE0E; ♏&#xFE0E; ♐&#xFE0E; ♑&#xFE0E; ♒&#xFE0E; ♓&#xFE0E; ✦&#xFE0E; ☉&#xFE0E; ☽&#xFE0E; ☿&#xFE0E; ♀&#xFE0E; ♂&#xFE0E; ♃&#xFE0E; ♄&#xFE0E; ✦&#xFE0E;</textPath></text>
+      <circle r="140" fill="none" stroke="url(#rg)" stroke-width="1"/>
+      <polygon points="0,-140 121,70 -121,70" fill="none" stroke="url(#rg)" stroke-width="0.8" opacity="0.6"/>
+      <polygon points="0,140 121,-70 -121,-70" fill="none" stroke="url(#rg)" stroke-width="0.8" opacity="0.6"/>
+    </svg>
+    <div class="deck" id="deck">
+      <img src="img/back.svg" alt=""><img src="img/back.svg" alt=""><img src="img/back.svg" alt="">
+      <img src="img/back.svg" alt=""><img src="img/back.svg" alt=""><img src="img/back.svg" alt="">
+    </div>
+    <p class="ritual-text">Тасую колоду…</p>
+  </div>
+
   <script type="module" src="src/app.js"></script>
 </body>
 </html>

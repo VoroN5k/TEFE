@@ -1,6 +1,6 @@
 // Offline support: precache everything, serve cache-first.
 // Bump CACHE when any file changes so phones pick up the new version.
-const CACHE = 'tarot-v1';
+const CACHE = 'tarot-v2';
 
 const PRECACHE = [
   './',
@@ -9,6 +9,7 @@ const PRECACHE = [
   'manifest.webmanifest',
   'src/app.js',
   'src/cards.js',
+  'src/fx.js',
   'src/random.js',
   'src/reading.js',
   'src/spreads.js',
