@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 560">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b1a4f"/>
+      <stop offset="1" stop-color="#120b22"/>
+    </linearGradient>
+    <pattern id="p" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M15 3 L18 15 L15 27 L12 15 Z" fill="#d9b45a" opacity="0.12"/>
+    </pattern>
+  </defs>
+  <rect width="330" height="560" rx="18" fill="url(#g)"/>
+  <rect width="330" height="560" rx="18" fill="url(#p)"/>
+  <rect x="14" y="14" width="302" height="532" rx="12" fill="none" stroke="#d9b45a" stroke-width="3"/>
+  <rect x="24" y="24" width="282" height="512" rx="8" fill="none" stroke="#d9b45a" stroke-width="1" opacity="0.6"/>
+  <circle cx="165" cy="280" r="70" fill="none" stroke="#d9b45a" stroke-width="2"/>
+  <circle cx="165" cy="280" r="54" fill="none" stroke="#d9b45a" stroke-width="1" opacity="0.6"/>
+  <path d="M165 222 L177 268 L223 280 L177 292 L165 338 L153 292 L107 280 L153 268 Z" fill="#d9b45a"/>
+  <path d="M190 245 a40 40 0 1 0 0 70 a32 32 0 1 1 0 -70 Z" fill="#f3e3b3" opacity="0.85" transform="translate(-60 0) scale(1)"/>
+  <circle cx="165" cy="110" r="4" fill="#d9b45a"/>
+  <circle cx="165" cy="450" r="4" fill="#d9b45a"/>
+</svg>

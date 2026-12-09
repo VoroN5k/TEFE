@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#140d24">
+  <title>Таро</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/icon-192.png">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Таро">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>✦ Таро ✦</h1>
+    </header>
+
+    <form id="setup" autocomplete="off">
+      <label class="field">
+        <span>Розклад</span>
+        <select id="spread"></select>
+      </label>
+      <label class="field">
+        <span>Твоє питання <small>(необов’язково)</small></span>
+        <input id="question" type="text" maxlength="200" placeholder="Про що питаємо карти?">
+      </label>
+      <label class="toggle">
+        <input id="reversals" type="checkbox" checked>
+        <span>Перевернуті карти</span>
+      </label>
+      <button id="deal" type="submit" class="primary">Перетасувати й розкласти</button>
+    </form>
+
+    <section id="reading" hidden>
+      <p id="reading-question" class="question"></p>
+      <p class="hint">Торкнися карти, щоб відкрити її</p>
+      <div id="cards" class="cards"></div>
+      <button id="reveal-all" type="button" class="secondary">Відкрити всі</button>
+    </section>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
